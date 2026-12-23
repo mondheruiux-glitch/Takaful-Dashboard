@@ -6,6 +6,7 @@ Built on the open-source [Studio Admin](https://github.com/arhamkhnz/next-shadcn
 - `PRODUCT.md` — UX brief and requirements
 - `DESIGN.md` — locked design tokens and rules
 - `AGENTS.md` — conventions for contributors and coding agents
+- `/case-study` — the design case study (`src/app/(external)/case-study`), with light-mode captures in `public/case-study`
 
 ```bash
 npm install

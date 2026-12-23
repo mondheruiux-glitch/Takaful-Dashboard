@@ -49,8 +49,10 @@
   --font-mono: var(--font-mono);
 }
 
-/* Takaful UK brand tokens. See DESIGN.md — raw colour values live only in this file. */
-:root {
+/* Takaful UK brand tokens. See DESIGN.md — raw colour values live only in this file.
+   .theme-light pins a subtree to the light tokens, for pages that are always light (see /case-study). */
+:root,
+.theme-light {
   --radius: 0.625rem;
   --background: #f8faf9;
   --foreground: #0b1c15;
