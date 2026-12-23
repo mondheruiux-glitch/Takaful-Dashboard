@@ -4,6 +4,12 @@ const nextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
   },
+  webpack: (config, { isServer, dev }) => {
+    if (!isServer && !dev) {
+      config.output.chunkFilename = "static/chunks/chunk-[contenthash].js";
+    }
+    return config;
+  },
 };
 
 export default nextConfig;
