@@ -34,7 +34,7 @@ const SWATCHES = [
   ["Fund", "#009E68", "First chart series", "bg-chart-1 text-primary-foreground"],
   ["Reserve", "#2563EB", "Second chart series", "bg-chart-2 text-white"],
   ["Wakala fee", "#D97706", "Third chart series", "bg-chart-3 text-primary-foreground"],
-  ["Error", "#DC2626", "Errors, destructive", "bg-destructive text-white"],
+  ["Error", "#B91C1C", "Errors, destructive", "bg-destructive text-white"],
 ] as const;
 
 const STATUSES = [
@@ -63,8 +63,8 @@ const CHANGES = [
 
 const SHORTFALLS = [
   [
-    "Accessibility is close, not finished",
-    "An axe-core scan passed 14 of 18 screens. The Reject button measures 4.1:1 and needs 4.5:1. Three screens have a tab label fault.",
+    "Accessibility is only checked by tools",
+    "A scan found faults on 4 of 18 screens. They are fixed, and 19 screens now pass in light and dark. No screen reader user has tried it yet.",
   ],
   [
     "One figure is still unexplained",

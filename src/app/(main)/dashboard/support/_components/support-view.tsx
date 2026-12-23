@@ -10,7 +10,7 @@ import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useAction } from "@/hooks/use-action";
 import { useParticipants, useTickets } from "@/hooks/use-takaful";
@@ -176,8 +176,8 @@ export function SupportView() {
         }
       />
 
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <Tabs value={tab} onValueChange={(status) => set({ status })}>
+      <Tabs value={tab} onValueChange={(status) => set({ status })} className="gap-4 md:gap-6">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <TabsList>
             <TabsTrigger value="active">
               Active <span className="text-muted-foreground tabular-nums">{byStatus.active.length}</span>
@@ -190,55 +190,60 @@ export function SupportView() {
             </TabsTrigger>
             <TabsTrigger value="all">All</TabsTrigger>
           </TabsList>
-        </Tabs>
-        <InputGroup className="md:max-w-xs">
-          <InputGroupAddon>
-            <Search aria-hidden="true" />
-          </InputGroupAddon>
-          <InputGroupInput
-            aria-label="Search tickets"
-            placeholder="ID, subject or name"
-            value={values.q}
-            onChange={(e) => set({ q: e.target.value })}
-          />
-        </InputGroup>
-      </div>
+          <InputGroup className="md:max-w-xs">
+            <InputGroupAddon>
+              <Search aria-hidden="true" />
+            </InputGroupAddon>
+            <InputGroupInput
+              aria-label="Search tickets"
+              placeholder="ID, subject or name"
+              value={values.q}
+              onChange={(e) => set({ q: e.target.value })}
+            />
+          </InputGroup>
+        </div>
 
-      <Card className="gap-0 pb-0">
-        <CardHeader className="border-b">
-          <CardTitle role="heading" aria-level={2} className="font-semibold">
-            Tickets
-          </CardTitle>
-          <CardDescription>Open a ticket to read the conversation, reply or change its status.</CardDescription>
-        </CardHeader>
-        {rows.length === 0 ? (
-          <p className="px-4 py-10 text-center text-muted-foreground text-sm">No tickets here.</p>
-        ) : (
-          <ul className="divide-y">
-            {rows.map((t) => (
-              <li key={t.id}>
-                <button
-                  type="button"
-                  onClick={() => set({ open: t.id })}
-                  className="flex w-full flex-col gap-2 px-4 py-3 text-left hover:bg-muted/50 focus-visible:bg-muted sm:flex-row sm:items-center"
-                >
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="truncate font-medium">{t.subject}</span>
-                    <span className="text-muted-foreground text-xs">
-                      <span className="font-mono tabular-nums">{t.id}</span> · {t.participantName} · {t.category} ·{" "}
-                      {t.messages.length} {t.messages.length === 1 ? "message" : "messages"}
-                    </span>
-                  </span>
-                  <span className="flex flex-wrap items-center gap-2">
-                    <SlaBadge ticket={t} />
-                    <StatusBadge status={t.status} />
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
+        <TabsContent
+          value={tab}
+          className="rounded-xl focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+        >
+          <Card className="gap-0 pb-0">
+            <CardHeader className="border-b">
+              <CardTitle role="heading" aria-level={2} className="font-semibold">
+                Tickets
+              </CardTitle>
+              <CardDescription>Open a ticket to read the conversation, reply or change its status.</CardDescription>
+            </CardHeader>
+            {rows.length === 0 ? (
+              <p className="px-4 py-10 text-center text-muted-foreground text-sm">No tickets here.</p>
+            ) : (
+              <ul className="divide-y">
+                {rows.map((t) => (
+                  <li key={t.id}>
+                    <button
+                      type="button"
+                      onClick={() => set({ open: t.id })}
+                      className="flex w-full flex-col gap-2 px-4 py-3 text-left hover:bg-muted/50 focus-visible:bg-muted sm:flex-row sm:items-center"
+                    >
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="truncate font-medium">{t.subject}</span>
+                        <span className="text-muted-foreground text-xs">
+                          <span className="font-mono tabular-nums">{t.id}</span> · {t.participantName} · {t.category} ·{" "}
+                          {t.messages.length} {t.messages.length === 1 ? "message" : "messages"}
+                        </span>
+                      </span>
+                      <span className="flex flex-wrap items-center gap-2">
+                        <SlaBadge ticket={t} />
+                        <StatusBadge status={t.status} />
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </TabsContent>
+      </Tabs>
 
       {logging ? <LogTicketSheet onOpenChange={setLogging} /> : null}
       {open ? <TicketSheet ticket={open} onOpenChange={(o) => set({ open: o ? open.id : "" })} /> : null}

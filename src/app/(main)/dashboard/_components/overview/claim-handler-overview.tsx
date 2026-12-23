@@ -95,12 +95,13 @@ export function ClaimHandlerOverview() {
       ) : null}
 
       <div className="grid grid-cols-1 gap-4 md:gap-6 xl:grid-cols-3">
-        <WorkQueue
-          className="xl:col-span-2"
-          title="Your claims"
-          description="Ranked by priority, then age. The SLA counts only while a claim is with you."
-          toolbar={
-            <Tabs value={tab.value} onValueChange={(v) => set({ queue: v })}>
+        <Tabs value={tab.value} onValueChange={(v) => set({ queue: v })} className="xl:col-span-2">
+          <WorkQueue
+            className="flex-1"
+            tabPanel={tab.value}
+            title="Your claims"
+            description="Ranked by priority, then age. The SLA counts only while a claim is with you."
+            toolbar={
               <TabsList
                 variant="line"
                 className="h-9 w-full justify-start overflow-x-auto overflow-y-hidden [scrollbar-width:none]"
@@ -114,14 +115,14 @@ export function ClaimHandlerOverview() {
                   </TabsTrigger>
                 ))}
               </TabsList>
-            </Tabs>
-          }
-          items={rows.map((c) => claimQueueItem(c, { viewerIsHandler: true }))}
-          empty={{
-            title: tab.value === "over-sla" ? "Nothing over SLA" : "Nothing here",
-            description: "No claims in this view. Check another tab.",
-          }}
-        />
+            }
+            items={rows.map((c) => claimQueueItem(c, { viewerIsHandler: true }))}
+            empty={{
+              title: tab.value === "over-sla" ? "Nothing over SLA" : "Nothing here",
+              description: "No claims in this view. Check another tab.",
+            }}
+          />
+        </Tabs>
 
         <div className="flex flex-col gap-4 md:gap-6">
           <Card>

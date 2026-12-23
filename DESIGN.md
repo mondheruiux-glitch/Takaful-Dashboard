@@ -40,7 +40,7 @@ References: Mobbin Mercury `75298_Dashboard.webp`, `0010_Mercury___Transaction_d
 | `chart-3` | `#D97706` | `#D97706` | Wakala fee / third series |
 | `chart-4` | `#7C3AED` | `#8B5CF6` | Fourth series |
 | `chart-5` | `#E11D48` | `#E11D48` | Outflow / failure series |
-| `destructive` | `#DC2626` | `#F87171` | Destructive actions and errors |
+| `destructive` | `#B91C1C` | `#F87171` | Destructive actions and errors. Light value keeps text ≥4.5:1 on its own 10% and 20% tints over `card` |
 
 Validated with the `dataviz` palette checker (lightness band, chroma floor, colour-blind separation, normal-vision floor, ≥3:1 on `card`) in both modes. Dark-mode chart green steps down from the brand `#00C685` to stay in the dark lightness band; brand green remains for buttons and selection.
 

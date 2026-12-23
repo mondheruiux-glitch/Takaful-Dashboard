@@ -10,7 +10,7 @@
     "format": "biome format --write",
     "check": "biome check",
     "check:fix": "biome check --write",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "prepare": "husky"
   },
   "lint-staged": {
